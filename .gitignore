@@ -1,0 +1,6 @@
+# Personal data: resume, LinkedIn export, generated outputs, logs
+input/
+output/
+logs/
+*.log
+.env
