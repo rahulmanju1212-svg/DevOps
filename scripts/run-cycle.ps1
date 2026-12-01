@@ -12,6 +12,13 @@ $logFile = Join-Path $logDir "run-$stamp.log"
 
 Set-Location $root
 
+# Find the Claude Code executable. Scheduled tasks often lack the user's PATH, so try the known install location first.
+$claudeExe = 'C:\Users\agraw\.local\bin\claude.exe'
+if (-not (Test-Path $claudeExe)) {
+    $found = Get-Command claude -ErrorAction SilentlyContinue
+    if ($found) { $claudeExe = $found.Source } else { "claude executable not found" | Add-Content (Join-Path $logDir "run-$stamp.log") -Encoding utf8; exit 1 }
+}
+
 function Write-Log([string]$Text) {
     "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] $Text" | Add-Content $logFile -Encoding utf8
 }
@@ -42,7 +49,7 @@ Do not ask any questions. If a step cannot run (for example the LinkedIn browser
 Finish by writing dashboard.html and RUN_SUMMARY.txt in that folder.
 "@
 
-    $output = & claude -p $prompt --agent job-hunt-orchestrator --permission-mode acceptEdits --allowedTools $allowed 2>&1 | Out-String
+    $output = & $claudeExe -p $prompt --agent job-hunt-orchestrator --permission-mode acceptEdits --allowedTools $allowed 2>&1 | Out-String
     $output | Add-Content $logFile -Encoding utf8
     Write-Log "Finished region '$($r.region)' with exit code $LASTEXITCODE. Dashboard: output\$slug\dashboard.html"
 }
