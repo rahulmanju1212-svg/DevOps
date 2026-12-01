@@ -15,7 +15,8 @@ $runTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(2) `
     -RepetitionInterval (New-TimeSpan -Hours $EveryHours) `
     -RepetitionDuration (New-TimeSpan -Days $TotalDays)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries `
-    -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
+    -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 4) `
+    -MultipleInstances IgnoreNew
 
 Register-ScheduledTask -TaskName 'JobHuntAgent' -Action $runAction -Trigger $runTrigger `
     -Settings $settings -Description 'Job hunt agent cycles' -Force | Out-Null

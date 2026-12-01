@@ -12,6 +12,9 @@ $logFile = Join-Path $logDir "run-$stamp.log"
 
 Set-Location $root
 
+# Let background subagents finish instead of being stopped 10 minutes after the last turn.
+$env:CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS = '0'
+
 # Find the Claude Code executable. Scheduled tasks often lack the user's PATH, so try the known install location first.
 $claudeExe = 'C:\Users\agraw\.local\bin\claude.exe'
 if (-not (Test-Path $claudeExe)) {
