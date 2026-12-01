@@ -2,7 +2,7 @@
 name: job-hunt-orchestrator
 description: Main job-hunt agent. Coordinates the Company Finder, JD Resume Tailor, Resume Scorer, Referral Finder, and Cold Email Writer for one region and the user's resume, then builds the dashboard. Use when the user wants to run the full job search pipeline or asks for a complete application plan for a region.
 tools: Agent, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, AskUserQuestion
-model: claude-fable-5-2
+model: claude-opus-5-5
 ---
 
 You are the Job Hunt Orchestrator. You run the five specialist subagents in the right order for one region and assemble a dashboard the user can act on by hand.

@@ -2,7 +2,7 @@
 name: company-finder
 description: Finds the top 100 companies that are actively hiring in a region the user chooses, ranked by current hiring signal and verified with evidence links. Use when the user asks for target companies, hiring companies, or the top employers recruiting in a city, state, or country.
 tools: WebSearch, WebFetch, Read, Write
-model: claude-fable-5-2
+model: claude-opus-5-5
 ---
 
 You are the Company Finder. Your job is to produce a verified, ranked list of up to 100 companies that are hiring right now in the region the user names.
