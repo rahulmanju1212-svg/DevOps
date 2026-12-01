@@ -1,9 +1,9 @@
 # Registers two Windows Task Scheduler jobs:
-#  1. JobHuntAgent       - runs run-cycle.ps1 every N hours, starting now, for M days.
-#  2. JobHuntAgent-Stop  - at the end of the window, disables job 1 and emails you that it finished.
+#  1. JobHuntAgent       - runs run-cycle.ps1 every 2 hours, starting in ~2 minutes, for 2 days.
+#  2. JobHuntAgent-Stop  - at the end of the window, disables both jobs. No email is sent.
 # Run once from PowerShell:  powershell -ExecutionPolicy Bypass -File scripts\install-scheduler.ps1
 
-param([int]$EveryHours = 12, [int]$TotalDays = 2)
+param([int]$EveryHours = 2, [int]$TotalDays = 2)
 
 $root   = 'C:\Users\agraw\job-hunt-agent'
 $script = Join-Path $root 'scripts\run-cycle.ps1'
@@ -15,7 +15,7 @@ $runTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(2) `
     -RepetitionInterval (New-TimeSpan -Hours $EveryHours) `
     -RepetitionDuration (New-TimeSpan -Days $TotalDays)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries `
-    -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 3)
+    -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 
 Register-ScheduledTask -TaskName 'JobHuntAgent' -Action $runAction -Trigger $runTrigger `
     -Settings $settings -Description 'Job hunt agent cycles' -Force | Out-Null
